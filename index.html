@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BLUE SHACK</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#030712,
+#111827,
+#1e1b4b,
+#312e81
+);
+
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND EFFECT */
+
+body::before{
+content:'';
+
+position:fixed;
+
+width:1000px;
+height:1000px;
+
+background:#00f5ff;
+
+filter:blur(260px);
+
+top:-500px;
+left:-400px;
+
+opacity:0.15;
+
+z-index:-1;
+}
+
+body::after{
+content:'';
+
+position:fixed;
+
+width:900px;
+height:900px;
+
+background:#ff00ff;
+
+filter:blur(260px);
+
+bottom:-450px;
+right:-350px;
+
+opacity:0.15;
+
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:25px;
+left:50%;
+transform:translateX(-50%);
+
+width:92%;
+
+padding:20px 55px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:rgba(255,255,255,0.06);
+
+backdrop-filter:blur(25px);
+
+border-radius:100px;
+
+border:1px solid rgba(255,255,255,0.08);
+
+z-index:1000;
+}
+
+.logo{
+font-family:'Orbitron',sans-serif;
+
+font-size:2.8rem;
+letter-spacing:5px;
+
+background:
+linear-gradient(
+90deg,
+#00f5ff,
+#ff00ff,
+#00ff88
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:40px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.4s;
+}
+
+nav ul li a:hover{
+color:#00f5ff;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+
+padding:190px 7% 120px;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+}
+
+.hero h5{
+letter-spacing:12px;
+font-size:1rem;
+
+margin-bottom:25px;
+
+color:#00ff88;
+}
+
+.hero h1{
+font-family:'Orbitron',sans-serif;
+
+font-size:8rem;
+line-height:0.9;
+
+margin-bottom:30px;
+
+background:
+linear-gradient(
+90deg,
+#00f5ff,
+#ffffff,
+#ff00ff,
+#00ff88
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+max-width:850px;
+
+font-size:1.08rem;
+line-height:2.2;
+
+color:#d8d8d8;
+
+margin-bottom:55px;
+}
+
+/* BUTTONS */
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero-btn{
+padding:18px 44px;
+
+border-radius:80px;
+
+text-decoration:none;
+
+font-weight:700;
+
+transition:0.4s;
+}
+
+.primary-btn{
+background:
+linear-gradient(
+90deg,
+#00f5ff,
+#ff00ff
+);
+
+color:white;
+
+box-shadow:
+0 10px 40px rgba(0,245,255,0.35);
+}
+
+.secondary-btn{
+background:rgba(255,255,255,0.05);
+
+border:1px solid rgba(255,255,255,0.08);
+
+color:white;
+}
+
+.hero-btn:hover{
+transform:translateY(-8px);
+}
+
+/* FOOD GALLERY */
+
+.food-gallery{
+margin-top:100px;
+
+display:grid;
+
+grid-template-columns:1.5fr 1fr 1fr;
+grid-template-rows:270px 270px;
+
+gap:24px;
+
+width:100%;
+}
+
+.gallery-card{
+position:relative;
+
+overflow:hidden;
+
+border-radius:40px;
+
+border:1px solid rgba(255,255,255,0.08);
+
+transition:0.5s;
+}
+
+.gallery-card.big{
+grid-row:span 2;
+}
+
+.gallery-card.wide{
+grid-column:span 2;
+}
+
+.gallery-card img{
+width:100%;
+height:100%;
+
+object-fit:cover;
+object-position:center;
+
+display:block;
+
+transition:0.8s;
+}
+
+.gallery-card:hover{
+transform:translateY(-12px);
+
+box-shadow:
+0 20px 70px rgba(0,245,255,0.22);
+}
+
+.gallery-card:hover img{
+transform:scale(1.08);
+}
+
+.gallery-overlay{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+
+padding:35px;
+
+background:
+linear-gradient(
+to top,
+rgba(0,0,0,0.95),
+transparent
+);
+}
+
+.gallery-overlay h3{
+font-size:2rem;
+font-weight:700;
+}
+
+/* SECTION */
+
+section{
+padding:120px 7%;
+}
+
+/* TITLES */
+
+.section-title{
+text-align:center;
+margin-bottom:90px;
+}
+
+.section-title h2{
+font-family:'Orbitron',sans-serif;
+
+font-size:5rem;
+
+margin-bottom:20px;
+
+background:
+linear-gradient(
+90deg,
+#00f5ff,
+#ffffff,
+#ff00ff,
+#00ff88
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.section-title p{
+max-width:760px;
+margin:auto;
+
+line-height:2.1;
+color:#d8d8d8;
+}
+
+/* MENU GRID */
+
+.menu-layout{
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+
+gap:45px;
+}
+
+/* MENU CARD */
+
+.menu-panel{
+overflow:hidden;
+
+border-radius:45px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,0.08),
+rgba(255,255,255,0.03)
+);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(25px);
+
+transition:0.5s;
+}
+
+.menu-panel:hover{
+transform:translateY(-15px);
+
+box-shadow:
+0 20px 70px rgba(255,0,255,0.18);
+}
+
+/* IMAGES */
+
+.menu-image{
+height:320px;
+overflow:hidden;
+}
+
+.menu-image img{
+width:100%;
+height:100%;
+
+object-fit:cover;
+object-position:center;
+
+display:block;
+
+transition:0.8s;
+}
+
+.menu-panel:hover img{
+transform:scale(1.08);
+}
+
+/* CONTENT */
+
+.menu-content{
+padding:40px;
+}
+
+.menu-content h3{
+font-size:2.3rem;
+font-family:'Orbitron',sans-serif;
+
+margin-bottom:35px;
+
+color:#00ff88;
+}
+
+/* ITEMS */
+
+.menu-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:16px 0;
+
+border-bottom:1px dashed rgba(255,255,255,0.08);
+
+gap:20px;
+}
+
+.menu-item span{
+font-size:1rem;
+line-height:1.8;
+}
+
+.price{
+font-weight:700;
+font-size:1.05rem;
+
+color:#00f5ff;
+}
+
+/* CONTACT */
+
+.contact-layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.contact-box{
+padding:60px;
+
+border-radius:50px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,0.08),
+rgba(255,255,255,0.03)
+);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(25px);
+}
+
+.contact-box h2{
+font-family:'Orbitron',sans-serif;
+
+font-size:4rem;
+
+margin-bottom:30px;
+
+background:
+linear-gradient(
+90deg,
+#00f5ff,
+#ff00ff,
+#00ff88
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.contact-box h3{
+margin-bottom:12px;
+color:#00ff88;
+}
+
+.contact-box p{
+line-height:2;
+margin-bottom:28px;
+color:#d8d8d8;
+}
+
+.call-btn{
+display:inline-block;
+
+padding:18px 42px;
+
+border-radius:70px;
+
+background:
+linear-gradient(
+90deg,
+#00f5ff,
+#ff00ff
+);
+
+color:white;
+
+font-weight:700;
+
+text-decoration:none;
+}
+
+iframe{
+width:100%;
+height:560px;
+
+border:none;
+
+border-radius:50px;
+}
+
+/* FOOTER */
+
+footer{
+padding:40px;
+text-align:center;
+
+font-size:0.95rem;
+color:#d8d8d8;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+.hero{
+padding-top:220px;
+}
+
+.hero h1{
+font-size:4.5rem;
+}
+
+.food-gallery{
+grid-template-columns:1fr;
+grid-template-rows:auto;
+}
+
+.gallery-card,
+.gallery-card.big,
+.gallery-card.wide{
+grid-column:auto;
+grid-row:auto;
+height:320px;
+}
+
+.menu-layout{
+grid-template-columns:1fr;
+}
+
+.contact-layout{
+grid-template-columns:1fr;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.section-title h2,
+.contact-box h2{
+font-size:3rem;
+}
+
+.contact-box{
+text-align:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+BLUE SHACK
+</div>
+
+<ul>
+<li><a href="#home">HOME</a></li>
+<li><a href="#menu">MENU</a></li>
+<li><a href="#contact">CONTACT</a></li>
+</ul>
+
+</nav>
+
+<header class="hero" id="home">
+
+<h5>PUNE'S MOST VIBRANT PARTY CAFE</h5>
+
+<h1>
+BLUE
+SHACK
+</h1>
+
+<p>
+Crazy rooftop vibes, glowing mocktails, sizzling BBQ,
+loaded fries, Chinese starters and unforgettable nights.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#menu" class="hero-btn primary-btn">
+EXPLORE MENU
+</a>
+
+<a href="#contact" class="hero-btn secondary-btn">
+VISIT NOW
+</a>
+
+</div>
+
+<!-- HERO FOOD GALLERY -->
+
+<div class="food-gallery">
+
+<div class="gallery-card big">
+
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600&auto=format&fit=crop">
+
+<div class="gallery-overlay">
+<h3>BBQ Chicken</h3>
+</div>
+
+</div>
+
+<div class="gallery-card">
+
+<img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1600&auto=format&fit=crop">
+
+<div class="gallery-overlay">
+<h3>Mocktails</h3>
+</div>
+
+</div>
+
+<div class="gallery-card">
+
+<img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=1600&auto=format&fit=crop">
+
+<div class="gallery-overlay">
+<h3>Chinese Starters</h3>
+</div>
+
+</div>
+
+<div class="gallery-card wide">
+
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=1600&auto=format&fit=crop">
+
+<div class="gallery-overlay">
+<h3>Loaded Fries</h3>
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<section id="menu">
+
+<div class="section-title">
+
+<h2>OUR SPECIALS</h2>
+
+<p>
+Party Food • BBQ • Mocktails • Chinese • Fries • Desserts
+</p>
+
+</div>
+
+<div class="menu-layout">
+
+<!-- BBQ -->
+
+<div class="menu-panel">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="menu-content">
+
+<h3>BBQ CHICKEN</h3>
+
+<div class="menu-item"><span>Chicken Wings</span><span class="price">₹299</span></div>
+<div class="menu-item"><span>Tandoori Chicken</span><span class="price">₹349</span></div>
+<div class="menu-item"><span>Chicken Lollipop</span><span class="price">₹279</span></div>
+<div class="menu-item"><span>Dragon Chicken</span><span class="price">₹329</span></div>
+
+</div>
+
+</div>
+
+<!-- FRIES -->
+
+<div class="menu-panel">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="menu-content">
+
+<h3>LOADED FRIES</h3>
+
+<div class="menu-item"><span>Peri Peri Fries</span><span class="price">₹199</span></div>
+<div class="menu-item"><span>Cheese Fries</span><span class="price">₹249</span></div>
+<div class="menu-item"><span>Loaded Chicken Fries</span><span class="price">₹299</span></div>
+<div class="menu-item"><span>Spicy Shack Fries</span><span class="price">₹279</span></div>
+
+</div>
+
+</div>
+
+<!-- MOCKTAILS -->
+
+<div class="menu-panel">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="menu-content">
+
+<h3>MOCKTAILS</h3>
+
+<div class="menu-item"><span>Blue Lagoon</span><span class="price">₹199</span></div>
+<div class="menu-item"><span>Mojito</span><span class="price">₹229</span></div>
+<div class="menu-item"><span>Orange Blast</span><span class="price">₹249</span></div>
+<div class="menu-item"><span>Mint Cooler</span><span class="price">₹179</span></div>
+
+</div>
+
+</div>
+
+<!-- CHINESE -->
+
+<div class="menu-panel">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="menu-content">
+
+<h3>CHINESE</h3>
+
+<div class="menu-item"><span>Chicken Noodles</span><span class="price">₹299</span></div>
+<div class="menu-item"><span>Veg Fried Rice</span><span class="price">₹249</span></div>
+<div class="menu-item"><span>Chicken Fried Rice</span><span class="price">₹299</span></div>
+<div class="menu-item"><span>Chilli Chicken</span><span class="price">₹349</span></div>
+<div class="menu-item"><span>Schezwan Noodles</span><span class="price">₹329</span></div>
+
+</div>
+
+</div>
+
+<!-- DESSERTS -->
+
+<div class="menu-panel">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="menu-content">
+
+<h3>DESSERTS</h3>
+
+<div class="menu-item"><span>Chocolate Cake</span><span class="price">₹199</span></div>
+<div class="menu-item"><span>Brownie</span><span class="price">₹179</span></div>
+<div class="menu-item"><span>Ice Cream Sundae</span><span class="price">₹229</span></div>
+
+</div>
+
+</div>
+
+<!-- SNACKS -->
+
+<div class="menu-panel">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="menu-content">
+
+<h3>SNACKS</h3>
+
+<div class="menu-item"><span>Garlic Bread</span><span class="price">₹179</span></div>
+<div class="menu-item"><span>Cheese Balls</span><span class="price">₹249</span></div>
+<div class="menu-item"><span>Peanut Masala</span><span class="price">₹149</span></div>
+<div class="menu-item"><span>Crispy Corn</span><span class="price">₹229</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="section-title">
+
+<h2>VISIT BLUE SHACK</h2>
+
+<p>
+Music • Food • Night Vibes • Chill Place
+</p>
+
+</div>
+
+<div class="contact-layout">
+
+<div class="contact-box">
+
+<h2>BLUE SHACK</h2>
+
+<h3>LOCATION</h3>
+
+<p>
+Dhayarkar Colony,<br>
+Pingale Wasti,<br>
+Koregaon Park Annexe,<br>
+Mundhwa,<br>
+Pune, Maharashtra 411036
+</p>
+
+<h3>PHONE</h3>
+
+<p>
+09028765007
+</p>
+
+<a href="tel:09028765007" class="call-btn">
+CALL NOW
+</a>
+
+</div>
+
+<iframe
+src="https://www.google.com/maps?q=Dhayarkar+Colony+Pingale+Wasti+Koregaon+Park+Annexe+Mundhwa+Pune+Maharashtra+411036&output=embed">
+</iframe>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 BLUE SHACK • FOOD • MUSIC • NIGHT VIBES
+
+</footer>
+
+</body>
+
+</html>
